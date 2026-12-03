@@ -1,0 +1,144 @@
+/* ────────────────────────────────────────────────────────────────
+   Images: loading skeleton (shimmer) → soft reveal
+   Loaded last so the reveal wins over component defaults.
+   ──────────────────────────────────────────────────────────────── */
+
+/* Every <SmartImage> is an <img> inside a wrapper of the same size. While the
+   file is on its way the wrapper shows a shimmer and the image stays hidden;
+   once it arrives the skeleton goes away and the image fades in with a gentle
+   scale. The reveal uses the individual `scale` property, so it never fights a
+   component's own `transform` (hover zooms, parallax).
+
+   Safety first: an image is only ever hidden while scripting is running (the
+   inline script in index.html adds `.js-images` to <html>). If that script
+   never runs, or React never hydrates, every image is simply visible. And
+   even with scripting, two CSS-only failsafes end the waiting state by
+   themselves: the image is revealed after a few seconds and the skeleton
+   fades out, so nothing can stay stuck at opacity 0. */
+.smart-img-box {
+  --skeleton-base: rgb(10 42 92 / 0.07);
+  --skeleton-shine: rgb(255 255 255 / 0.7);
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: inherit;
+  line-height: 0;
+  /* own stacking context, so the skeleton (z-index:-1) sits behind the image */
+  isolation: isolate;
+}
+/* the skeleton is a pseudo-element, so it can fade out on its own */
+.smart-img-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background-color: var(--skeleton-base);
+  background-image: linear-gradient(
+    100deg,
+    transparent 35%,
+    var(--skeleton-shine) 50%,
+    transparent 65%
+  );
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+}
+/* marks and logos: plain fade, no placeholder */
+.smart-img-box--plain {
+  display: inline-block;
+  overflow: visible;
+}
+.smart-img-box--plain::before {
+  display: none;
+}
+
+/* visible by default — the hidden state needs `.js-images` on <html> */
+img.smart-img {
+  opacity: 1;
+  scale: 1;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+/* the wrapper carries the state; the image only follows it */
+html.js-images .smart-img-box:not(.is-loaded) > img.smart-img {
+  opacity: 0;
+  scale: 1.04;
+  /* failsafe: no load event, no hydration — still show the picture */
+  animation: smart-img-failsafe 0.6s var(--ease-out) 4s forwards;
+}
+html.js-images .smart-img-box--plain:not(.is-loaded) > img.smart-img {
+  animation-delay: 2s;
+}
+html.js-images .smart-img-box.is-loaded > img.smart-img {
+  opacity: 1;
+  scale: 1;
+  animation: smart-img-reveal 0.55s var(--ease-out) both;
+}
+
+/* the highlight (at 50% of a 240%-wide gradient) travels from just past the
+   right edge to just past the left edge during one cycle */
+@keyframes smart-img-shimmer {
+  from {
+    background-position: -7% 0;
+  }
+  to {
+    background-position: 107% 0;
+  }
+}
+@keyframes smart-img-reveal {
+  from {
+    opacity: 0;
+    scale: 1.04;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes smart-img-failsafe {
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes smart-img-skeleton-failsafe {
+  to {
+    opacity: 0;
+  }
+}
+
+/* skeleton: only while scripting runs and the file has not arrived */
+html.js-images .smart-img-box:not(.is-loaded)::before {
+  opacity: 1;
+  animation:
+    smart-img-shimmer 1.4s linear infinite,
+    smart-img-skeleton-failsafe 0.5s ease 12s forwards;
+}
+
+/* dark sections get a lighter placeholder */
+.hero .smart-img-box,
+.why .smart-img-box,
+.waitlist .smart-img-box {
+  --skeleton-base: rgb(255 248 238 / 0.08);
+  --skeleton-shine: rgb(255 248 238 / 0.2);
+}
+/* the hero cut-out casts a shadow outside its own box */
+.hero__figure .smart-img-box {
+  overflow: visible;
+}
+/* the product media is a fixed square: the wrapper fills it */
+.product-card__media > .smart-img-box {
+  height: 100%;
+}
+
+/* without scripting nothing can flip the state — keep every image visible */
+@media (scripting: none) {
+  .smart-img-box::before {
+    display: none;
+  }
+  img.smart-img {
+    opacity: 1 !important;
+    scale: 1 !important;
+    animation: none !important;
+  }
+}

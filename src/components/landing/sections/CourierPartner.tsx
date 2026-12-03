@@ -77,7 +77,7 @@ export function CourierPartner() {
                 {COURIER.points.map((point, index) => {
                   const Icon = POINT_ICONS[index] ?? Bike;
                   return (
-                    <li key={point} className="point-item point-item--green">
+                    <li key={point} className="point-item point-item--blue">
                       <span className="point-item__icon" aria-hidden="true">
                         <Icon />
                       </span>

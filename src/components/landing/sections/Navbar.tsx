@@ -6,7 +6,7 @@ import { NAV_LINKS } from "@/data/content";
 import { trackEvent } from "@/lib/analytics";
 import { EASE } from "@/lib/motion";
 
-/** Fixed top navigation: transparent over hero, deep-green card after scroll. */
+/** Fixed top navigation: transparent over hero, deep-navy card after scroll. */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);

@@ -29,12 +29,21 @@
   width: 3.25rem;
   height: 3.25rem;
   border-radius: 1.15rem;
-  background: var(--soft-green);
-  color: var(--green-700);
+  background: var(--soft-blue);
+  color: var(--blue-700);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin-block-end: 0.15rem;
+}
+.benefit__icon {
+  transition: transform var(--dur-med) var(--ease-out), background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.benefit:hover .benefit__icon {
+  transform: translateY(-4px) rotate(-6deg);
+  background: var(--orange-500);
+  color: #fff;
 }
 .benefit__icon svg {
   width: 1.55rem;
@@ -73,7 +82,7 @@
 
 /* ── How it works ─────────────────────────────────── */
 .how {
-  background: linear-gradient(180deg, var(--cream-50) 0%, var(--soft-green) 45%, var(--cream-50) 100%);
+  background: linear-gradient(180deg, var(--cream-50) 0%, var(--soft-blue) 45%, var(--cream-50) 100%);
 }
 .how__grid {
   position: relative;
@@ -87,7 +96,7 @@
   position: absolute;
   top: 7.7rem;
   inset-inline: 12%;
-  border-top: 2.5px dashed rgb(13 104 86 / 0.35);
+  border-top: 2.5px dashed rgb(28 100 209 / 0.35);
   z-index: 0;
 }
 .how__cell {
@@ -101,7 +110,7 @@
   border-radius: var(--radius-xl);
   padding: 0.9rem 0.9rem 1.3rem;
   box-shadow: var(--shadow-soft);
-  border: 1px solid rgb(6 78 69 / 0.06);
+  border: 1px solid rgb(10 42 92 / 0.06);
   text-align: center;
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
@@ -120,6 +129,9 @@
   height: auto;
   border-radius: var(--radius-lg);
   display: block;
+}
+.step-card:hover .step-card__img {
+  transform: scale(1.045);
 }
 .step-card__num {
   position: absolute;
@@ -181,7 +193,7 @@
   flex-direction: column;
   background: #fff;
   border-radius: var(--radius-xl);
-  border: 1px solid rgb(6 78 69 / 0.08);
+  border: 1px solid rgb(10 42 92 / 0.08);
   box-shadow: var(--shadow-soft);
   overflow: hidden;
   text-decoration: none;
@@ -216,7 +228,7 @@
   inset-inline-start: 0.7rem;
   padding: 0.18rem 0.7rem;
   border-radius: 999px;
-  background: rgb(4 48 43 / 0.66);
+  background: rgb(6 26 58 / 0.66);
   backdrop-filter: blur(6px);
   color: var(--soft-orange);
   font-size: 0.75rem;
@@ -242,6 +254,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem;
   margin-top: auto;
   padding-top: 0.7rem;
 }
@@ -254,7 +268,7 @@
 .product-card__price-num {
   font-family: var(--font-display);
   font-size: 1.26rem;
-  color: var(--green-900);
+  color: var(--navy-900);
   line-height: 1.2;
 }
 .product-card__price-unit {
@@ -265,8 +279,8 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background: var(--soft-green);
-  color: var(--green-700);
+  background: var(--soft-blue);
+  color: var(--blue-700);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -289,6 +303,10 @@
   .products__grid {
     gap: 0.8rem;
   }
+  /* two narrow cards: the arrow would squeeze the price out of the row */
+  .product-card__go {
+    display: none;
+  }
   .product-card__body {
     padding: 0.8rem 0.85rem 0.9rem;
   }
@@ -306,9 +324,9 @@
 /* ── Why Nazarabad (dark storytelling) ────────────── */
 .why {
   background:
-    radial-gradient(52rem 26rem at 90% 0%, rgb(13 104 86 / 0.4), transparent 62%),
-    radial-gradient(44rem 26rem at 4% 100%, rgb(67 166 109 / 0.22), transparent 60%),
-    linear-gradient(180deg, var(--green-900) 0%, var(--green-850) 100%);
+    radial-gradient(52rem 26rem at 90% 0%, rgb(28 100 209 / 0.4), transparent 62%),
+    radial-gradient(44rem 26rem at 4% 100%, rgb(74 155 245 / 0.22), transparent 60%),
+    linear-gradient(180deg, var(--navy-900) 0%, var(--navy-850) 100%);
   color: var(--cream-text);
   padding-block-start: clamp(5rem, 10vw, 8rem);
   padding-block-end: clamp(5rem, 10vw, 8rem);
@@ -329,10 +347,18 @@
   box-shadow: var(--shadow-deep);
   background: var(--cream-100);
 }
+.why__figure-inner {
+  will-change: transform;
+}
+/* slightly oversized so the scroll parallax never exposes an edge */
 .why__figure img {
   width: 100%;
   height: auto;
   display: block;
+  transform: scale(1.14);
+}
+.why__figure:hover img {
+  transform: scale(1.19);
 }
 .why__list {
   list-style: none;
@@ -416,6 +442,7 @@
 }
 .partner-card-wrap {
   display: flex;
+  container-type: inline-size;
 }
 .partner-card {
   width: 100%;
@@ -424,7 +451,7 @@
   align-items: center;
   gap: 1.3rem;
   background: #fff;
-  border: 1px solid rgb(6 78 69 / 0.08);
+  border: 1px solid rgb(10 42 92 / 0.08);
   border-radius: var(--radius-xl);
   padding: 1.6rem 1.5rem;
   box-shadow: var(--shadow-soft);
@@ -441,8 +468,8 @@
   width: fit-content;
   max-width: 100%;
 }
-.partner-card--green {
-  background: linear-gradient(180deg, #f2f9f4 0%, var(--soft-green) 100%);
+.partner-card--blue {
+  background: linear-gradient(180deg, #f1f7ff 0%, var(--soft-blue) 100%);
 }
 .partner-card--mirror {
   grid-template-columns: auto minmax(0, 1fr);
@@ -453,13 +480,20 @@
   overflow: hidden;
   border: 3px solid #fff;
   box-shadow: var(--shadow-card);
-  background: #3c7a5f;
   transform: rotate(2.5deg);
   justify-self: end;
+  transition: transform var(--dur-med) var(--ease-out);
 }
 .partner-card--mirror .partner-card__figure {
   transform: rotate(-2.5deg);
   justify-self: start;
+}
+.partner-card:hover .partner-card__figure,
+.partner-card--mirror:hover .partner-card__figure {
+  transform: rotate(0deg) translateY(-4px) scale(1.03);
+}
+.partner-card:hover .partner-card__figure img {
+  transform: scale(1.06);
 }
 .partner-card__figure img {
   width: 100%;
@@ -471,14 +505,14 @@
   align-items: center;
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
-  background: rgb(13 104 86 / 0.09);
-  color: var(--green-700);
+  background: rgb(28 100 209 / 0.09);
+  color: var(--blue-700);
   font-size: 0.8rem;
   font-weight: 800;
   margin-block-end: 0.75rem;
 }
-.partner-card--green .partner-card__eyebrow {
-  background: rgb(6 78 69 / 0.12);
+.partner-card--blue .partner-card__eyebrow {
+  background: rgb(10 42 92 / 0.12);
 }
 .partner-card__title {
   font-size: 1.3rem;
@@ -512,7 +546,7 @@
 .partner-card__point svg {
   width: 1.1rem;
   height: 1.1rem;
-  color: var(--fresh-500);
+  color: var(--blue-600);
   flex-shrink: 0;
   margin-top: 0.2rem;
 }
@@ -522,24 +556,29 @@
     max-width: 26rem;
     margin-inline: auto;
   }
+  .partner-card {
+    padding: 1.4rem 1.25rem;
+  }
+}
+/* The card adapts to its own width, not the viewport: stacked with the
+   illustration on top whenever the card itself is narrow (phones, but also
+   two-up cards on mid-size laptops). */
+@container (max-width: 480px) {
   .partner-card,
   .partner-card--mirror {
     grid-template-columns: 1fr;
   }
-  .partner-card {
-    padding: 1.4rem 1.25rem;
-  }
-  /* mobile: character on top (compact, centered), CTA stays at the bottom */
-  .partner-card__figure {
+  .partner-card__figure,
+  .partner-card--mirror .partner-card__figure {
     order: -1;
     justify-self: center;
     width: min(52%, 10.5rem);
     transform: none;
     margin-block-end: 0.9rem;
   }
-  .partner-card--mirror .partner-card__figure {
-    transform: none;
-    justify-self: center;
+  .partner-card:hover .partner-card__figure,
+  .partner-card--mirror:hover .partner-card__figure {
+    transform: translateY(-4px) scale(1.03);
   }
   .partner-card__cta {
     width: 100%;
@@ -563,7 +602,7 @@
 .faq::before {
   width: 26rem;
   height: 26rem;
-  background: rgb(67 166 109 / 0.3);
+  background: rgb(74 155 245 / 0.3);
   top: -9rem;
   inset-inline-start: -8rem;
 }
@@ -587,16 +626,16 @@
 .faq-item {
   background: #fff;
   border-radius: 1.15rem;
-  border: 1px solid rgb(6 78 69 / 0.1);
-  box-shadow: 0 6px 20px -14px rgb(6 78 69 / 0.3);
+  border: 1px solid rgb(10 42 92 / 0.1);
+  box-shadow: 0 6px 20px -14px rgb(10 42 92 / 0.3);
   overflow: hidden;
   transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out);
 }
 .faq-item:hover {
   transform: translateY(-2px);
-  border-color: rgb(6 78 69 / 0.22);
-  box-shadow: 0 12px 26px -14px rgb(6 78 69 / 0.35);
+  border-color: rgb(10 42 92 / 0.22);
+  box-shadow: 0 12px 26px -14px rgb(10 42 92 / 0.35);
 }
 .faq-item--open {
   border-color: rgb(244 119 61 / 0.5);
@@ -624,15 +663,15 @@
   line-height: 1.65;
 }
 .faq-item__btn:hover {
-  color: var(--green-700);
+  color: var(--blue-700);
 }
 .faq-item__icon {
   flex-shrink: 0;
   width: 2.1rem;
   height: 2.1rem;
   border-radius: 50%;
-  background: var(--soft-green);
-  color: var(--green-700);
+  background: var(--soft-blue);
+  color: var(--blue-700);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -653,7 +692,7 @@
 .faq-item__answer {
   margin: 0 1.25rem 1.2rem;
   padding: 0.95rem 0.1rem 0.1rem;
-  border-top: 1.5px dashed rgb(6 78 69 / 0.14);
+  border-top: 1.5px dashed rgb(10 42 92 / 0.14);
   font-size: 0.95rem;
   color: var(--ink-600);
   line-height: 1.9;

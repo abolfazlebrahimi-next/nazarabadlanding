@@ -1,21 +1,21 @@
 /* ────────────────────────────────────────────────────────────────
    Nazarabad Shop — Design Tokens (single source of design truth)
-   Refined green identity per brand direction:
-   green dominates · cream warms · orange converts
+   Blue + orange identity per brand direction:
+   navy anchors · blue carries · cream warms · orange converts
    ──────────────────────────────────────────────────────────────── */
 :root {
-  /* ── Brand greens ─────────────────────────────── */
-  --green-950: #04302b;
-  --green-900: #064e45; /* primary dark green */
-  --green-850: #073f39; /* deep green (hero → footer surfaces) */
-  --green-800: #0b5449;
-  --green-700: #0d6856; /* secondary green */
-  --green-600: #15725f;
-  --fresh-500: #43a66d; /* fresh green — positive accents */
-  --fresh-400: #55b57c;
-  --soft-green: #dcefe2; /* soft green surfaces */
-  --mint-300: #bcd4b5;
-  --mint-400: #a9c6a2;
+  /* ── Brand blues ──────────────────────────────── */
+  --navy-950: #061a3a; /* deepest navy (footer floor, deep shadows) */
+  --navy-900: #0a2a5c; /* primary dark navy */
+  --navy-850: #082352; /* deep navy (hero → footer surfaces) */
+  --navy-800: #123a7a;
+  --blue-700: #1c64d1; /* secondary blue — text accents on light surfaces */
+  --blue-600: #2f80ed; /* brand blue */
+  --sky-500: #4a9bf5; /* bright blue — positive accents */
+  --sky-400: #6fb2ff;
+  --soft-blue: #dbeafe; /* soft blue surfaces */
+  --mist-300: #b9d3f5;
+  --mist-400: #a3c4f0;
 
   /* ── Warm neutrals ────────────────────────────── */
   --cream-100: #f8eddf; /* warm cream */
@@ -31,16 +31,16 @@
   --coral-500: #e96d50;
 
   /* ── Text ─────────────────────────────────────── */
-  --ink-900: #173c35; /* dark text */
-  --ink-700: #274d49;
-  --ink-600: #52655e;
-  --ink-500: #718078; /* secondary text */
+  --ink-900: #0f2447; /* dark text */
+  --ink-700: #1f3a66;
+  --ink-600: #4a5d7a;
+  --ink-500: #6b7c93; /* secondary text */
   --cream-text: #fff8ee;
   --cream-text-dim: rgb(255 248 238 / 0.72);
 
   /* ── Semantic ─────────────────────────────────── */
   --color-danger: #d6583b;
-  --color-success: #2b7050;
+  --color-success: #1c64d1;
 
   /* ── Shape & depth ────────────────────────────── */
   --radius-sm: 0.75rem;
@@ -50,9 +50,9 @@
   --radius-2xl: 2.5rem;
   --radius-3xl: 3rem;
 
-  --shadow-soft: 0 10px 30px -14px rgb(6 78 69 / 0.18);
-  --shadow-card: 0 24px 55px -22px rgb(6 78 69 / 0.28);
-  --shadow-deep: 0 34px 70px -28px rgb(4 48 43 / 0.55);
+  --shadow-soft: 0 10px 30px -14px rgb(10 42 92 / 0.18);
+  --shadow-card: 0 24px 55px -22px rgb(10 42 92 / 0.28);
+  --shadow-deep: 0 34px 70px -28px rgb(6 26 58 / 0.55);
   --shadow-orange: 0 16px 38px -12px rgb(244 119 61 / 0.5);
 
   /* ── Rhythm ───────────────────────────────────── */

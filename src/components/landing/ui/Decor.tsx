@@ -26,18 +26,7 @@ export function Curve({ fill, flip = false, className }: CurveProps) {
   );
 }
 
-/* ── Produce decorations (hand-drawn SVG) ────────── */
-export function TomatoSVG({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M32 12c-1-4 3-8 7-8-1 4-3 6-7 8Z" fill="#A9C6A2" />
-      <path d="M33 13l6 3-6 3-6-3 6-3Z" fill="#2B7050" />
-      <ellipse cx="32" cy="36" rx="21" ry="19" fill="#E96D50" />
-      <ellipse cx="24" cy="28" rx="6.5" ry="4.5" fill="#fff" opacity="0.35" />
-    </svg>
-  );
-}
-
+/* ── Leaf decoration (hand-drawn SVG) ────────────── */
 export function LeafSVG({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
@@ -130,7 +119,7 @@ export function BaleIcon(props: SVGProps<SVGSVGElement>) {
       {/* confirmation check */}
       <path
         d="M8.5 12.3l2.7 2.7 4.5-5.4"
-        stroke="#064E45"
+        stroke="#0A2A5C"
         strokeWidth="2.3"
         strokeLinecap="round"
         strokeLinejoin="round"

@@ -11,6 +11,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { Reveal } from "@/components/landing/ui/Reveal";
+import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { Curve } from "@/components/landing/ui/Decor";
 import { WAITLIST, ROLE_OPTIONS } from "@/data/content";
 import { waitlistApi, type WaitlistResult } from "@/services/waitlist";
@@ -104,11 +105,11 @@ export function FinalCta() {
           </Reveal>
 
           <Reveal delay={0.12} className="waitlist__figure">
-            <img
+            <SmartImage
               src={customerImage}
               width={760}
               height={1013}
-              alt="مشتری خوشحال نظرآباد شاپ با کیف‌های خرید"
+              alt="مشتری خوشحال نظرآباد شاپ با عینک و هودی آبی"
               loading="lazy"
               sizes="(max-width: 900px) 60vw, 280px"
             />

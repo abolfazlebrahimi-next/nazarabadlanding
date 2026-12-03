@@ -7,6 +7,7 @@ import "./styles/base.css";
 import "./styles/hero.css";
 import "./styles/sections.css";
 import "./styles/cta.css";
+import "./styles/images.css";
 import App from "./App";
 
 const container = document.getElementById("root")!;

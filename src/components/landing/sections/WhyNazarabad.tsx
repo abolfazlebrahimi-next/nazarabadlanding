@@ -1,6 +1,8 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { BadgeCheck } from "lucide-react";
 import { SectionHead } from "@/components/landing/ui/SectionHead";
+import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { Curve } from "@/components/landing/ui/Decor";
 import { WHY, WHY_ITEMS } from "@/data/content";
 import benefitsImage from "@/assets/landing/benefits-group.webp";
@@ -12,9 +14,16 @@ import benefitsImage from "@/assets/landing/benefits-group.webp";
  */
 export function WhyNazarabad() {
   const reduce = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  // the illustration drifts slowly inside its frame as the section scrolls by
+  const imageY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-14, 14]);
 
   return (
-    <section id="why" className="section why" aria-label="چرا نظرآباد شاپ">
+    <section id="why" ref={sectionRef} className="section why" aria-label="چرا نظرآباد شاپ">
       <Curve fill="#FFF8EE" flip className="curve--top" />
       <div className="container">
         <div className="why__panel">
@@ -26,14 +35,16 @@ export function WhyNazarabad() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="why__figure">
-              <img
-                src={benefitsImage}
-                width={1200}
-                height={686}
-                alt={WHY.imageAlt}
-                loading="lazy"
-                sizes="(max-width: 1024px) 92vw, 560px"
-              />
+              <motion.div className="why__figure-inner" style={{ y: imageY }}>
+                <SmartImage
+                  src={benefitsImage}
+                  width={1200}
+                  height={686}
+                  alt={WHY.imageAlt}
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 92vw, 560px"
+                />
+              </motion.div>
             </div>
           </motion.div>
 

@@ -31,8 +31,8 @@ function buildStructuredData(siteUrl: string) {
         logo: {
           "@type": "ImageObject",
           url: `${siteUrl}/brand/logo.png`,
-          width: 512,
-          height: 322,
+          width: 741,
+          height: 512,
         },
         image,
         description: SITE_DESCRIPTION,

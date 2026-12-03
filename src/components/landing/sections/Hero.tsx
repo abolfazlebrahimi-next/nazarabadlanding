@@ -2,7 +2,8 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowLeft, Sparkles } from "lucide-react";
 import { Countdown } from "./Countdown";
-import { Curve, LeafSVG, TomatoSVG, FloatDecor } from "@/components/landing/ui/Decor";
+import { Curve, LeafSVG, FloatDecor } from "@/components/landing/ui/Decor";
+import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { HERO } from "@/data/content";
 import { PLATFORM_STATUS } from "@/lib/launch";
 import { trackEvent } from "@/lib/analytics";
@@ -10,7 +11,7 @@ import { EASE } from "@/lib/motion";
 import heroImage from "@/assets/landing/hero-main.webp";
 
 /**
- * Deep-green hero: Persian headline (start side), illustration (end side),
+ * Deep-navy hero: Persian headline (start side), illustration (end side),
  * real launch countdown. Asymmetric, art-directed composition.
  * The launch date lives once — inside the countdown panel.
  * Floating chips were removed in the final polish: they duplicated the
@@ -34,7 +35,7 @@ export function Hero() {
       {/* soft parallax decor layer */}
       <motion.div className="hero__decor" style={{ y: decorY }} aria-hidden="true">
         <span
-          className="blob blob--mint"
+          className="blob blob--sky"
           style={{ width: "34rem", height: "34rem", top: "-14rem", insetInlineStart: "-10rem" }}
         />
         <span
@@ -43,9 +44,6 @@ export function Hero() {
         />
         <FloatDecor duration={7}>
           <LeafSVG className="hero__decor-leaf" />
-        </FloatDecor>
-        <FloatDecor duration={8} delay={1.2}>
-          <TomatoSVG className="hero__decor-tomato" />
         </FloatDecor>
       </motion.div>
 
@@ -139,16 +137,16 @@ export function Hero() {
           {/* idle float wrapper — entrance runs on the inner element */}
           <motion.div
             className="hero__float"
-            animate={reduce ? {} : { y: [0, -9, 0] }}
+            animate={reduce ? {} : { y: [0, -7, 0] }}
             transition={{ delay: 2.2, duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
           >
             <motion.div
               className="hero__figure"
-              initial={{ opacity: 0, y: reduce ? 0 : 48, scale: 0.96 }}
+              initial={{ opacity: 0, y: reduce ? 0 : 40, scale: 0.96 }}
               animate={
                 reduce
                   ? { opacity: 1, scale: 1 }
-                  : { opacity: 1, y: [48, 0, 0], scale: [0.96, 1, 1] }
+                  : { opacity: 1, y: [40, 0, 0], scale: [0.96, 1, 1] }
               }
               transition={
                 reduce
@@ -156,13 +154,13 @@ export function Hero() {
                   : { delay: 0.5, duration: 1.1, times: [0, 0.55, 1], ease: EASE }
               }
             >
-              <img
+              <SmartImage
                 src={heroImage}
-                alt="مشتری نظرآباد شاپ با کیف‌های خرید، فروشگاه شهر و پیک موتوری روی موتور نارنجی"
-                width={768}
-                height={1344}
+                alt="فروشگاه نظرآباد شاپ، اپلیکیشن خرید روی گوشی، کیسه‌ی پر از محصولات تازه، مشتری و پیک موتوری"
+                width={1518}
+                height={944}
                 fetchPriority="high"
-                sizes="(max-width: 1024px) 92vw, 460px"
+                sizes="(max-width: 900px) 92vw, 720px"
               />
             </motion.div>
           </motion.div>

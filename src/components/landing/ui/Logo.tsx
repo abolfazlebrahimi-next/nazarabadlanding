@@ -1,3 +1,5 @@
+import { SmartImage } from "@/components/landing/ui/SmartImage";
+
 interface LogoProps {
   tone?: "light" | "dark";
   showTag?: boolean;
@@ -7,12 +9,13 @@ interface LogoProps {
 export function Logo({ tone = "light", showTag = true }: LogoProps) {
   return (
     <span className={`logo logo--${tone}`} aria-label="نظرآباد شاپ">
-      <img
+      <SmartImage
+        plain
         className="logo__mark"
         src="/brand/logo.png"
         alt=""
-        width={512}
-        height={322}
+        width={741}
+        height={512}
         aria-hidden="true"
       />
       <span className="logo__text">

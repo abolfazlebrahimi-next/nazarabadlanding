@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import { Reveal, RevealGroup, RevealItem } from "@/components/landing/ui/Reveal";
 import { SectionHead } from "@/components/landing/ui/SectionHead";
+import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { PRODUCTS } from "@/data/content";
 import { formatToman } from "@/lib/phone";
 import { trackEvent } from "@/lib/analytics";
@@ -34,7 +35,7 @@ export function FeaturedProducts() {
                 onClick={() => trackEvent("product_card_click", { product: product.name })}
               >
                 <div className="product-card__media">
-                  <img
+                  <SmartImage
                     src={product.image}
                     width={760}
                     height={760}

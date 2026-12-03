@@ -1,5 +1,6 @@
 import { ArrowLeft, CircleCheck } from "lucide-react";
 import { Reveal } from "@/components/landing/ui/Reveal";
+import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { PARTNERS, SELLER, COURIER } from "@/data/content";
 import { trackEvent } from "@/lib/analytics";
 import { useWaitlistRole } from "@/store/waitlist-role";
@@ -16,7 +17,7 @@ interface PartnerCardProps {
   cta: string;
   image: string;
   imageAlt: string;
-  tone: "light" | "green";
+  tone: "light" | "blue";
   mirrored?: boolean;
   onCta: () => void;
 }
@@ -62,7 +63,7 @@ function PartnerCard({
           </button>
         </div>
         <div className="partner-card__figure">
-          <img
+          <SmartImage
             src={image}
             width={760}
             height={1013}
@@ -97,7 +98,7 @@ export function Partners() {
             points={SELLER.points}
             cta={SELLER.cta}
             image={ownerImage}
-            imageAlt="فروشنده‌ی نظرآباد شاپ با روپوش سبز در فروشگاه"
+            imageAlt="فروشنده‌ی نظرآباد شاپ در فروشگاهش، با گوشی در دست"
             tone="light"
             onCta={() => {
               trackEvent("store_partner_cta_click");
@@ -112,8 +113,8 @@ export function Partners() {
             points={COURIER.points}
             cta={COURIER.cta}
             image={courierImage}
-            imageAlt="پیک موتوری نظرآباد شاپ با جعبه‌ی تحویل روی موتور"
-            tone="green"
+            imageAlt="پیک موتوری نظرآباد شاپ در حال حرکت با موتور و جعبه‌ی تحویل"
+            tone="blue"
             mirrored
             onCta={() => {
               trackEvent("courier_partner_cta_click");

@@ -1,5 +1,6 @@
 import { RevealGroup, RevealItem } from "@/components/landing/ui/Reveal";
 import { SectionHead } from "@/components/landing/ui/SectionHead";
+import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { HOW } from "@/data/content";
 import { toFaDigits } from "@/lib/phone";
 import { EASE } from "@/lib/motion";
@@ -43,7 +44,7 @@ export function HowItWorks() {
             <RevealItem key={step.title} className="how__cell" y={30}>
               <article className="step-card">
                 <div className="step-card__media">
-                  <img
+                  <SmartImage
                     src={step.image}
                     width={800}
                     height={800}
