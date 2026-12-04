@@ -1,6 +1,8 @@
 import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { FAQ_ITEMS, FOOTER } from "./src/data/content";
 
 const SITE_NAME = "نظرآباد شاپ";
@@ -84,6 +86,45 @@ function buildStructuredData(siteUrl: string) {
   };
 }
 
+const brandFile = (name: string) => path.resolve(__dirname, "public/brand", name);
+const brandHash = (name: string) =>
+  createHash("sha256").update(readFileSync(brandFile(name))).digest("hex").slice(0, 8);
+
+/**
+ * Files under public/ keep a fixed URL, so after a redeploy a browser or a CDN
+ * that cached the previous copy keeps serving it — the logo was the visible
+ * case (same /brand/logo.png address, new picture). The UI therefore loads a
+ * content-hashed copy of the logo from /assets: its URL changes whenever the
+ * file does. The originals stay in public/brand so their stable addresses
+ * (structured data, external links) keep working; the favicons get a version
+ * query for the same reason.
+ */
+function brandAssetsPlugin(): Plugin {
+  const logoFile = `assets/logo-${brandHash("logo.png")}.png`;
+  let isSsr = false;
+  return {
+    name: "nazarabad-brand-assets",
+    configResolved(config) {
+      isSsr = Boolean(config.build.ssr);
+    },
+    buildStart() {
+      if (isSsr) return;
+      this.emitFile({ type: "asset", fileName: logoFile, source: readFileSync(brandFile("logo.png")) });
+    },
+    transformIndexHtml(html) {
+      return html
+        .replace(
+          'href="/brand/favicon.png"',
+          `href="/brand/favicon.png?v=${brandHash("favicon.png")}"`,
+        )
+        .replace(
+          'href="/brand/apple-touch-icon.png"',
+          `href="/brand/apple-touch-icon.png?v=${brandHash("apple-touch-icon.png")}"`,
+        );
+    },
+  };
+}
+
 /**
  * Build-time HTML fixes for index.html:
  *  - __SITE_URL__ → canonical/og/twitter absolute URLs (VITE_SITE_URL)
@@ -104,12 +145,20 @@ function seoPlugin(siteUrl: string): Plugin {
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const siteUrl = (env.VITE_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 
   return {
-    plugins: [react(), seoPlugin(siteUrl)],
+    plugins: [react(), brandAssetsPlugin(), seoPlugin(siteUrl)],
+    define: {
+      // build: the hashed copy in /assets; dev: the original with a version query
+      __BRAND_LOGO__: JSON.stringify(
+        command === "build"
+          ? `/assets/logo-${brandHash("logo.png")}.png`
+          : `/brand/logo.png?v=${brandHash("logo.png")}`,
+      ),
+    },
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),

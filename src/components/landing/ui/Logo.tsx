@@ -12,7 +12,7 @@ export function Logo({ tone = "light", showTag = true }: LogoProps) {
       <SmartImage
         plain
         className="logo__mark"
-        src="/brand/logo.png"
+        src={__BRAND_LOGO__}
         alt=""
         width={741}
         height={512}
