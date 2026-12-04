@@ -468,11 +468,70 @@
 }
 
 /* ── Responsive: hero ─────────────────────────────── */
+/* Desktop: the whole hero copy — badge, headline, lead, buttons and the
+   launch countdown — has to fit the first screen. Laptop viewports are short
+   (1366×650, 1280×620 once the browser chrome is gone), so the vertical rhythm
+   and the headline scale with the viewport height, not only with its width. */
+@media (min-width: 901px) {
+  .hero {
+    padding-block-start: calc(var(--nav-h) + clamp(0.75rem, 2.2vh, 2.5rem));
+    padding-block-end: clamp(4rem, 10vh, 9rem);
+  }
+  .hero__badge {
+    margin-block-end: clamp(0.6rem, 1.7vh, 1.4rem);
+  }
+  .hero__title {
+    font-size: clamp(1.9rem, min(4.6vw, 6.6vh), 3.3rem);
+    line-height: 1.4;
+    margin-block-end: clamp(0.7rem, 1.9vh, 1.3rem);
+  }
+  .hero__lead {
+    line-height: 1.75;
+    margin-block-end: clamp(0.9rem, 2.4vh, 1.9rem);
+  }
+  .hero__actions {
+    margin-block-end: clamp(1rem, 2.8vh, 2.4rem);
+  }
+  .cd-panel {
+    padding: clamp(0.55rem, 1.3vh, 0.85rem) 1rem clamp(0.5rem, 1.2vh, 0.75rem);
+  }
+  .cd-panel__head {
+    margin-block-end: clamp(0.35rem, 0.9vh, 0.6rem);
+  }
+  .cd-box {
+    padding: clamp(0.3rem, 0.8vh, 0.45rem) 0.2rem clamp(0.25rem, 0.6vh, 0.35rem);
+  }
+  .cd-box__num {
+    font-size: clamp(1.15rem, 2.9vh, 1.35rem);
+    min-height: clamp(1.35rem, 3.4vh, 1.65rem);
+  }
+  .cd-panel__date {
+    margin-top: clamp(0.35rem, 0.9vh, 0.55rem);
+  }
+  /* never let the picture make the row taller than the screen */
+  .hero__figure {
+    max-width: calc((100svh - var(--nav-h) - 5rem) * 1.5);
+  }
+}
 @media (max-width: 1080px) {
+  /* even columns: the copy needs the width so the two buttons stay on one
+     row and the countdown keeps its place above the fold */
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
   /* the column is narrow now: only reach into the gutter, never past the viewport */
   .hero__figure {
     width: calc(100% + 1rem);
     margin-inline-end: -1rem;
+  }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  /* slimmer buttons so the pair still fits one row in a ~410px column */
+  .hero__actions {
+    gap: 0.75rem;
+  }
+  .hero__actions .btn--lg {
+    padding-inline: 1.3rem;
   }
 }
 @media (max-width: 900px) {

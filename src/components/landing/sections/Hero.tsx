@@ -151,14 +151,24 @@ export function Hero() {
               transition={
                 reduce
                   ? { delay: 0.5, duration: 0.8 }
-                  : { delay: 0.5, duration: 1.1, times: [0, 0.55, 1], ease: EASE }
+                  : {
+                      delay: 0.5,
+                      ease: EASE,
+                      // One timing per property. A shared `times` list only fits
+                      // the 3-keyframe move/scale: with it the 2-keyframe
+                      // opacity fade was played as 0 → 1 → 0 and the picture
+                      // blinked (in, out, then snapped back).
+                      opacity: { duration: 0.8 },
+                      y: { duration: 1.1, times: [0, 0.55, 1] },
+                      scale: { duration: 1.1, times: [0, 0.55, 1] },
+                    }
               }
             >
               <SmartImage
                 src={heroImage}
                 alt="فروشگاه نظرآباد شاپ، اپلیکیشن خرید روی گوشی، کیسه‌ی پر از محصولات تازه، مشتری و پیک موتوری"
-                width={1518}
-                height={944}
+                width={1536}
+                height={1024}
                 fetchPriority="high"
                 sizes="(max-width: 900px) 92vw, 720px"
               />
