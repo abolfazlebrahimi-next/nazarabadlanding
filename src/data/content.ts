@@ -1,7 +1,7 @@
 /**
  * Single source of truth for all landing-page copy (Persian, RTL).
  * Facts kept strictly to what the existing project supports:
- *  - pre-launch status with real launch date (۲۳ آذر ۱۴۰۵ / ۱۴ دسامبر ۲۰۲۶)
+ *  - pre-launch status with real launch date (۲۴ آذر ۱۴۰۵، ساعت ۱۸:۰۰ / ۱۵ دسامبر ۲۰۲۶)
  *  - phone ordering: ۰۹۹۳۵۳۷۷۴۲۶ / ۰۹۹۰۵۳۱۲۶۳۹
  *  - email: nazarabadshop@gmail.com · city: نظرآباد، استان البرز
  *  - socials: @nazarabadshop_ir (Instagram / Telegram / Bale)
