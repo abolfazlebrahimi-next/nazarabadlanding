@@ -5,7 +5,8 @@ import { Countdown } from "./Countdown";
 import { Curve, LeafSVG, FloatDecor } from "@/components/landing/ui/Decor";
 import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { HERO } from "@/data/content";
-import { PLATFORM_STATUS } from "@/lib/launch";
+import type { CountdownParts } from "@/hooks/use-countdown";
+import { PLATFORM_LINKS } from "@/lib/launch";
 import { trackEvent } from "@/lib/analytics";
 import { EASE } from "@/lib/motion";
 import heroImage from "@/assets/landing/hero-main.webp";
@@ -17,7 +18,13 @@ import heroImage from "@/assets/landing/hero-main.webp";
  * Floating chips were removed in the final polish: they duplicated the
  * benefits / how-it-works messaging and crowded the illustration.
  */
-export function Hero() {
+export function Hero({
+  countdown,
+  platformIsLive,
+}: {
+  countdown: CountdownParts;
+  platformIsLive: boolean;
+}) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
@@ -27,8 +34,8 @@ export function Hero() {
   const decorY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 130]);
   const visualY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60]);
 
-  const primaryHref = "#waitlist";
-  const primaryLabel = PLATFORM_STATUS === "live" ? HERO.launchedCta : HERO.primaryCta;
+  const primaryHref = platformIsLive ? PLATFORM_LINKS.customer : "#waitlist";
+  const primaryLabel = platformIsLive ? HERO.launchedCta : HERO.primaryCta;
 
   return (
     <section id="home" ref={ref} className="hero" aria-label="معرفی نظرآباد شاپ">
@@ -122,7 +129,7 @@ export function Hero() {
             </a>
           </motion.div>
 
-          <Countdown />
+          <Countdown countdown={countdown} platformIsLive={platformIsLive} />
         </div>
 
         {/* Visual column */}

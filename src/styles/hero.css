@@ -466,6 +466,40 @@
   font-size: 0.9rem;
   color: var(--cream-text-dim);
 }
+.cd-platform-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-block-start: 0.8rem;
+}
+.cd-platform-link {
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.86rem;
+}
+.cd-app-link,
+.cd-app-pending {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-block-start: 0.7rem;
+  color: var(--cream-text-dim);
+  font-size: 0.82rem;
+}
+.cd-app-link {
+  color: var(--soft-orange);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.cd-app-pending {
+  opacity: 0.82;
+}
+.cd-app-link svg,
+.cd-app-pending svg {
+  width: 1.05em;
+  height: 1.05em;
+}
 
 /* ── Responsive: hero ─────────────────────────────── */
 /* Desktop: the whole hero copy — badge, headline, lead, buttons and the
@@ -578,6 +612,12 @@
   }
   .cd-grid {
     gap: 0.4rem;
+  }
+  .cd-platform-links {
+    grid-template-columns: 1fr;
+  }
+  .cd-platform-link {
+    width: 100%;
   }
   .cd-box__num {
     font-size: 1.3rem;

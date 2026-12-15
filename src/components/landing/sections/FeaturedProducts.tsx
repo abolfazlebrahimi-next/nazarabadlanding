@@ -4,6 +4,7 @@ import { SectionHead } from "@/components/landing/ui/SectionHead";
 import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { PRODUCTS } from "@/data/content";
 import { formatToman } from "@/lib/phone";
+import { PLATFORM_LINKS } from "@/lib/launch";
 import { trackEvent } from "@/lib/analytics";
 import prodMilk from "@/assets/landing/prod-milk.webp";
 import prodEggs from "@/assets/landing/prod-eggs.webp";
@@ -19,7 +20,7 @@ const SHOWCASE = [
 ];
 
 /** ONE high-quality product showcase (grid: 4 → 2 → 2 columns). */
-export function FeaturedProducts() {
+export function FeaturedProducts({ platformIsLive }: { platformIsLive: boolean }) {
   return (
     <section id="products" className="section products" aria-label="محصولات موردنیاز روزانه">
       <div className="container">
@@ -30,9 +31,14 @@ export function FeaturedProducts() {
             <RevealItem key={product.name} className="products__cell" y={26}>
               <a
                 className="product-card"
-                href="#waitlist"
-                aria-label={`${product.name} — عضویت در لیست انتظار برای خرید`}
-                onClick={() => trackEvent("product_card_click", { product: product.name })}
+                href={platformIsLive ? PLATFORM_LINKS.customer : "#waitlist"}
+                aria-label={`${product.name} — ${platformIsLive ? "خرید از پلتفرم مشتریان" : "عضویت در لیست انتظار برای خرید"}`}
+                onClick={() =>
+                  trackEvent("product_card_click", {
+                    product: product.name,
+                    destination: platformIsLive ? "customer-platform" : "waitlist",
+                  })
+                }
               >
                 <div className="product-card__media">
                   <SmartImage

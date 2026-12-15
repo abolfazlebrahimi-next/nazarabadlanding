@@ -1,9 +1,9 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CalendarClock, Sparkles } from "lucide-react";
-import { useCountdown } from "@/hooks/use-countdown";
+import { CalendarClock, ShoppingBag, Smartphone, Sparkles, Store } from "lucide-react";
+import type { CountdownParts } from "@/hooks/use-countdown";
 import { toFaDigits } from "@/lib/phone";
 import { HERO } from "@/data/content";
-import { LAUNCH_DATE_FA, PLATFORM_STATUS } from "@/lib/launch";
+import { ANDROID_APP_DOWNLOAD_URL, LAUNCH_DATE_FA, PLATFORM_LINKS } from "@/lib/launch";
 import { EASE } from "@/lib/motion";
 
 function Digit({ value, label }: { value: string; label: string }) {
@@ -27,9 +27,15 @@ function Digit({ value, label }: { value: string; label: string }) {
   );
 }
 
-/** Launch countdown panel — real deadline, Asia/Tehran, Persian numerals. */
-export function Countdown() {
-  const { days, hours, minutes, seconds, isLaunched } = useCountdown();
+/** Launch countdown and platform handoff — Asia/Tehran, Persian numerals. */
+export function Countdown({
+  countdown,
+  platformIsLive,
+}: {
+  countdown: CountdownParts;
+  platformIsLive: boolean;
+}) {
+  const { days, hours, minutes, seconds } = countdown;
   const reduce = useReducedMotion();
 
   return (
@@ -38,18 +44,18 @@ export function Countdown() {
       initial={{ opacity: 0, y: reduce ? 0 : 26 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.75, duration: 0.7, ease: EASE }}
-      aria-label="شمارش معکوس تا افتتاحیه نظرآباد شاپ"
+      aria-label={platformIsLive ? "ورود به پلتفرم‌های نظرآباد شاپ" : "شمارش معکوس تا افتتاحیه نظرآباد شاپ"}
     >
       <div className="cd-panel__head">
         <span className="cd-panel__icon" aria-hidden="true">
-          <CalendarClock />
+          {platformIsLive ? <ShoppingBag /> : <CalendarClock />}
         </span>
         <span className="cd-panel__label">
-          {isLaunched ? "افتتاحیه انجام شد!" : HERO.countLabel}
+          {platformIsLive ? "نظرآباد شاپ در دسترس است" : HERO.countLabel}
         </span>
       </div>
 
-      {isLaunched && PLATFORM_STATUS === "pre-launch" ? (
+      {platformIsLive ? (
         <motion.div
           className="cd-launched"
           initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.92 }}
@@ -60,8 +66,29 @@ export function Countdown() {
           <span className="cd-launched__icon" aria-hidden="true">
             <Sparkles />
           </span>
-          <p className="cd-launched__title">زمان راه‌اندازی فرا رسیده است!</p>
-          <p className="cd-launched__text">برای اطلاع از شروع فعالیت، از فرم عضویت استفاده کنید.</p>
+          <p className="cd-launched__title">نظرآباد شاپ شروع شد!</p>
+          <p className="cd-launched__text">برای خرید یا ورود به پنل فروشندگان، مسیر مناسب را انتخاب کنید.</p>
+          <div className="cd-platform-links">
+            <a className="btn btn--primary cd-platform-link" href={PLATFORM_LINKS.customer}>
+              <ShoppingBag aria-hidden="true" />
+              خرید برای مشتریان
+            </a>
+            <a className="btn btn--ghost cd-platform-link" href={PLATFORM_LINKS.seller}>
+              <Store aria-hidden="true" />
+              ورود فروشندگان
+            </a>
+          </div>
+          {ANDROID_APP_DOWNLOAD_URL ? (
+            <a className="cd-app-link" href={ANDROID_APP_DOWNLOAD_URL}>
+              <Smartphone aria-hidden="true" />
+              دانلود اپلیکیشن اندروید
+            </a>
+          ) : (
+            <span className="cd-app-pending">
+              <Smartphone aria-hidden="true" />
+              نسخهٔ اندروید به‌زودی
+            </span>
+          )}
         </motion.div>
       ) : (
         <div className="cd-grid">
@@ -72,10 +99,12 @@ export function Countdown() {
         </div>
       )}
 
-      <div className="cd-panel__date">
-        <Sparkles aria-hidden="true" />
-        شروع رسمی: {LAUNCH_DATE_FA}
-      </div>
+      {!platformIsLive && (
+        <div className="cd-panel__date">
+          <Sparkles aria-hidden="true" />
+          شروع رسمی: {LAUNCH_DATE_FA}
+        </div>
+      )}
     </motion.div>
   );
 }

@@ -3,11 +3,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, Menu, ShoppingCart, X } from "lucide-react";
 import { Logo } from "@/components/landing/ui/Logo";
 import { NAV_LINKS } from "@/data/content";
+import { PLATFORM_LINKS } from "@/lib/launch";
 import { trackEvent } from "@/lib/analytics";
 import { EASE } from "@/lib/motion";
 
 /** Fixed top navigation: transparent over hero, deep-navy card after scroll. */
-export function Navbar() {
+export function Navbar({ platformIsLive }: { platformIsLive: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -27,6 +28,8 @@ export function Navbar() {
   }, [open]);
 
   const closeMenu = () => setOpen(false);
+  const primaryHref = platformIsLive ? PLATFORM_LINKS.customer : "#waitlist";
+  const primaryLabel = platformIsLive ? "شروع خرید" : "عضویت";
 
   return (
     <header className={`nav${scrolled ? " nav--scrolled" : ""}`}>
@@ -46,11 +49,16 @@ export function Navbar() {
         <div className="nav__actions">
           <a
             className="btn btn--primary btn--sm nav__cta"
-            href="#waitlist"
-            onClick={() => trackEvent("nav_cta_click", { from: "desktop" })}
+            href={primaryHref}
+            onClick={() =>
+              trackEvent("nav_cta_click", {
+                from: "desktop",
+                destination: platformIsLive ? "customer-platform" : "waitlist",
+              })
+            }
           >
             <ShoppingCart aria-hidden="true" />
-            عضویت
+            {primaryLabel}
           </a>
           <button
             className="nav__burger"
@@ -90,7 +98,7 @@ export function Navbar() {
             <div className="nav__mobile-cta">
               <a
                 className="btn btn--primary"
-                href="#waitlist"
+                href={primaryHref}
                 style={{ width: "100%" }}
                 onClick={() => {
                   closeMenu();
@@ -98,7 +106,7 @@ export function Navbar() {
                 }}
               >
                 <ShoppingCart aria-hidden="true" />
-                عضویت در لیست انتظار
+                {platformIsLive ? "شروع خرید" : "عضویت در لیست انتظار"}
               </a>
             </div>
           </motion.div>

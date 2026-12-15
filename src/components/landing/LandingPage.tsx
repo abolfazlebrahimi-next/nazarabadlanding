@@ -8,6 +8,8 @@ import { Partners } from "@/components/landing/sections/Partners";
 import { Faq } from "@/components/landing/sections/Faq";
 import { FinalCta } from "@/components/landing/sections/FinalCta";
 import { Footer } from "@/components/landing/sections/Footer";
+import { useCountdown } from "@/hooks/use-countdown";
+import { PLATFORM_STATUS } from "@/lib/launch";
 
 /**
  * Nazarabad Shop landing page — final 9-section architecture:
@@ -15,23 +17,26 @@ import { Footer } from "@/components/landing/sections/Footer";
  * 6 Partners · 7 FAQ · 8 Waitlist CTA · 9 Footer
  */
 export function LandingPage() {
+  const countdown = useCountdown();
+  const platformIsLive = PLATFORM_STATUS === "live" || countdown.isLaunched;
+
   return (
     <>
       <a className="skip-link" href="#waitlist">
         رفتن به فرم عضویت
       </a>
-      <Navbar />
+      <Navbar platformIsLive={platformIsLive} />
       <main>
-        <Hero />
+        <Hero countdown={countdown} platformIsLive={platformIsLive} />
         <Benefits />
         <HowItWorks />
-        <FeaturedProducts />
+        <FeaturedProducts platformIsLive={platformIsLive} />
         <WhyNazarabad />
-        <Partners />
+        <Partners platformIsLive={platformIsLive} />
         <Faq />
         <FinalCta />
       </main>
-      <Footer />
+      <Footer platformIsLive={platformIsLive} />
     </>
   );
 }

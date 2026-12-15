@@ -2,6 +2,7 @@ import { ArrowLeft, CircleCheck } from "lucide-react";
 import { Reveal } from "@/components/landing/ui/Reveal";
 import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { PARTNERS, SELLER, COURIER } from "@/data/content";
+import { PLATFORM_LINKS } from "@/lib/launch";
 import { trackEvent } from "@/lib/analytics";
 import { useWaitlistRole } from "@/store/waitlist-role";
 import { EASE } from "@/lib/motion";
@@ -19,7 +20,8 @@ interface PartnerCardProps {
   imageAlt: string;
   tone: "light" | "blue";
   mirrored?: boolean;
-  onCta: () => void;
+  ctaHref?: string;
+  onCta?: () => void;
 }
 
 /**
@@ -38,6 +40,7 @@ function PartnerCard({
   imageAlt,
   tone,
   mirrored = false,
+  ctaHref,
   onCta,
 }: PartnerCardProps) {
   return (
@@ -57,10 +60,17 @@ function PartnerCard({
               </li>
             ))}
           </ul>
-          <button type="button" className="btn btn--primary btn--lg partner-card__cta" onClick={onCta}>
-            {cta}
-            <ArrowLeft aria-hidden="true" />
-          </button>
+          {ctaHref ? (
+            <a className="btn btn--primary btn--lg partner-card__cta" href={ctaHref} onClick={onCta}>
+              {cta}
+              <ArrowLeft aria-hidden="true" />
+            </a>
+          ) : (
+            <button type="button" className="btn btn--primary btn--lg partner-card__cta" onClick={onCta}>
+              {cta}
+              <ArrowLeft aria-hidden="true" />
+            </button>
+          )}
         </div>
         <div className="partner-card__figure">
           <SmartImage
@@ -78,7 +88,7 @@ function PartnerCard({
 }
 
 /** Section 06 — Store & courier partnerships: two compact, independent cards. */
-export function Partners() {
+export function Partners({ platformIsLive }: { platformIsLive: boolean }) {
   const presetRole = useWaitlistRole((s) => s.presetRole);
 
   return (
@@ -96,13 +106,16 @@ export function Partners() {
             title={SELLER.title}
             desc={SELLER.desc}
             points={SELLER.points}
-            cta={SELLER.cta}
+            cta={platformIsLive ? "ورود به پنل فروشندگان" : SELLER.cta}
+            ctaHref={platformIsLive ? PLATFORM_LINKS.seller : undefined}
             image={ownerImage}
             imageAlt="فروشنده‌ی نظرآباد شاپ در فروشگاهش، با گوشی در دست"
             tone="light"
             onCta={() => {
-              trackEvent("store_partner_cta_click");
-              presetRole("owner");
+              trackEvent("store_partner_cta_click", {
+                destination: platformIsLive ? "seller-platform" : "waitlist",
+              });
+              if (!platformIsLive) presetRole("owner");
             }}
           />
           <PartnerCard

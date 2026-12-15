@@ -14,6 +14,7 @@ import {
 import { Logo } from "@/components/landing/ui/Logo";
 import { BaleIcon, CitySkyline } from "@/components/landing/ui/Decor";
 import { NAV_LINKS, FOOTER } from "@/data/content";
+import { PLATFORM_LINKS } from "@/lib/launch";
 import { useWaitlistRole } from "@/store/waitlist-role";
 
 /* Social channels — live on Instagram, Telegram and Bale under one handle. */
@@ -68,14 +69,21 @@ function QuickLinks() {
   );
 }
 
-function JoinLinks() {
+function JoinLinks({ platformIsLive }: { platformIsLive: boolean }) {
   const presetRole = useWaitlistRole((s) => s.presetRole);
   return (
     <>
-      <button className="footer__link" onClick={() => presetRole("owner")}>
-        <Store aria-hidden="true" />
-        {FOOTER.sellerLink}
-      </button>
+      {platformIsLive ? (
+        <a className="footer__link" href={PLATFORM_LINKS.seller}>
+          <Store aria-hidden="true" />
+          ورود به پنل فروشندگان
+        </a>
+      ) : (
+        <button className="footer__link" onClick={() => presetRole("owner")}>
+          <Store aria-hidden="true" />
+          {FOOTER.sellerLink}
+        </button>
+      )}
       <button className="footer__link" onClick={() => presetRole("courier")}>
         <Bike aria-hidden="true" />
         {FOOTER.courierLink}
@@ -123,7 +131,7 @@ function ContactLinks({ compact = false }: { compact?: boolean }) {
  * shown directly (no accordions, no extra link groups), then the shared
  * copyright bar.
  */
-export function Footer() {
+export function Footer({ platformIsLive }: { platformIsLive: boolean }) {
   return (
     <footer className="footer" aria-label="پابرگ سایت">
       <svg
@@ -161,7 +169,7 @@ export function Footer() {
           <nav aria-label={FOOTER.joinTitle}>
             <h3 className="footer__col-title">{FOOTER.joinTitle}</h3>
             <div className="footer__links">
-              <JoinLinks />
+              <JoinLinks platformIsLive={platformIsLive} />
             </div>
           </nav>
 
