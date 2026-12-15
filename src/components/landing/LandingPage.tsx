@@ -34,7 +34,7 @@ export function LandingPage() {
         <WhyNazarabad />
         <Partners platformIsLive={platformIsLive} />
         <Faq />
-        <FinalCta />
+        <FinalCta platformIsLive={platformIsLive} />
       </main>
       <Footer platformIsLive={platformIsLive} />
     </>

@@ -90,6 +90,36 @@
   width: 100%;
   margin-top: 0.4rem;
 }
+.platform-handoff__links {
+  display: grid;
+  gap: 0.65rem;
+}
+.platform-handoff__link {
+  width: 100%;
+}
+.platform-handoff__app,
+.platform-handoff__pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.9rem 0 0;
+  font-size: 0.88rem;
+}
+.platform-handoff__app {
+  color: var(--blue-700);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.platform-handoff__pending {
+  color: var(--ink-600);
+}
+.platform-handoff__app svg,
+.platform-handoff__pending svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+}
 
 /* role pills */
 .field {

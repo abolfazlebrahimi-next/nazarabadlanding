@@ -9,11 +9,14 @@ import {
   CircleAlert,
   TriangleAlert,
   RotateCcw,
+  ShoppingBag,
+  Smartphone,
 } from "lucide-react";
 import { Reveal } from "@/components/landing/ui/Reveal";
 import { SmartImage } from "@/components/landing/ui/SmartImage";
 import { Curve } from "@/components/landing/ui/Decor";
 import { WAITLIST, ROLE_OPTIONS } from "@/data/content";
+import { ANDROID_APP_DOWNLOAD_URL, PLATFORM_LINKS } from "@/lib/launch";
 import { waitlistApi, type WaitlistResult } from "@/services/waitlist";
 import { isValidIranianMobile } from "@/lib/phone";
 import { trackEvent } from "@/lib/analytics";
@@ -26,12 +29,39 @@ type SubmitError = { kind: "duplicate" } | { kind: "error"; message: string };
 
 const ROLE_ICONS = { customer: User, owner: Store, courier: Bike } as const;
 
+function PlatformHandoffCard() {
+  return (
+    <div className="waitlist-card">
+      <h3 className="waitlist-card__title">انتخاب پلتفرم</h3>
+      <div className="platform-handoff__links">
+        <a className="btn btn--primary btn--lg platform-handoff__link" href={PLATFORM_LINKS.customer}>
+          <ShoppingBag aria-hidden="true" />
+          خرید برای مشتریان
+        </a>
+        <a className="btn btn--outline btn--lg platform-handoff__link" href={PLATFORM_LINKS.seller}>
+          <Store aria-hidden="true" />
+          ورود فروشندگان
+        </a>
+      </div>
+      {ANDROID_APP_DOWNLOAD_URL ? (
+        <a className="platform-handoff__app" href={ANDROID_APP_DOWNLOAD_URL}>
+          <Smartphone aria-hidden="true" />
+          دانلود اپلیکیشن اندروید
+        </a>
+      ) : (
+        <p className="platform-handoff__pending">
+          <Smartphone aria-hidden="true" />
+          نسخهٔ اندروید به‌زودی
+        </p>
+      )}
+    </div>
+  );
+}
+
 /**
- * Section 08 — Final registration. One headline, one short explanation,
- * one clear form (role + name + phone — the minimum the real backend
- * requires), one supporting illustration, one primary CTA.
+ * Section 08 — Waitlist before launch; once live, the form is replaced by platform links.
  */
-export function FinalCta() {
+export function FinalCta({ platformIsLive }: { platformIsLive: boolean }) {
   const role = useWaitlistRole((s) => s.role);
   const setRole = useWaitlistRole((s) => s.setRole);
 
@@ -90,6 +120,38 @@ export function FinalCta() {
   };
 
   const roleLabel = ROLE_OPTIONS.find((option) => option.id === role)?.successLabel ?? "";
+
+  if (platformIsLive) {
+    return (
+      <section id="waitlist" className="section waitlist" aria-label="ورود به پلتفرم نظرآباد شاپ">
+        <Curve fill="#FFF8EE" flip className="curve--top" />
+        <div className="container waitlist__inner">
+          <div className="waitlist__col-info">
+            <Reveal>
+              <span className="waitlist__eyebrow">نظرآباد شاپ در دسترس است</span>
+              <h2 className="waitlist__title">نظرآباد شاپ شروع شد!</h2>
+              <p className="waitlist__desc">
+                برای خرید آنلاین یا ورود به پنل فروشندگان، گزینهٔ مناسب را انتخاب کنید.
+              </p>
+            </Reveal>
+            <Reveal delay={0.12} className="waitlist__figure">
+              <SmartImage
+                src={customerImage}
+                width={760}
+                height={1013}
+                alt="مشتری خوشحال نظرآباد شاپ"
+                loading="lazy"
+                sizes="(max-width: 900px) 60vw, 280px"
+              />
+            </Reveal>
+          </div>
+          <Reveal delay={0.2} className="waitlist__col-form">
+            <PlatformHandoffCard />
+          </Reveal>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="waitlist" className="section waitlist" aria-label="ثبت‌نام نظرآباد شاپ">
